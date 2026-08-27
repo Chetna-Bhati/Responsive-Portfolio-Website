@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chetna Bhati | Software Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Chetna Bhati — Software Developer specializing in Java, React, Node.js, and Full-Stack Development." />
+  <meta name="keywords" content="Chetna Bhati, Software Developer, Full Stack Developer, Java, React, Node.js, MySQL, Portfolio" />
+  <meta name="author" content="Chetna Bhati" />
+
+  <!-- Google Fonts: Sora, Poppins, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#0D0221',
+            cardDark: '#17102B',
+            cardDarkHover: '#1E1533',
+            surfaceGlass: 'rgba(23, 16, 43, 0.75)',
+            surfaceGlassLight: 'rgba(30, 21, 51, 0.85)',
+            accentViolet: '#7C3AED',
+            accentMagenta: '#D946EF',
+            accentTeal: '#00D9C0',
+            textPrimary: '#F5F3FF',
+            textSecondary: '#A8A3B8',
+            textMuted: '#6E6785',
+            whatsappGreen: '#25D366'
+          },
+          fontFamily: {
+            heading: ['Sora', 'Poppins', 'sans-serif'],
+            subheading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-primary': 'linear-gradient(120deg, #7C3AED, #D946EF)',
+            'gradient-primary-reverse': 'linear-gradient(120deg, #D946EF, #7C3AED)',
+            'gradient-glow': 'radial-gradient(circle at center, rgba(217, 70, 239, 0.15), transparent 70%)',
+            'gradient-glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02))',
+            'gradient-border': 'linear-gradient(120deg, rgba(124, 58, 237, 0.6), rgba(217, 70, 239, 0.6))',
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+            'glow-violet': '0 0 25px -5px rgba(124, 58, 237, 0.5)',
+            'glow-magenta': '0 0 25px -5px rgba(217, 70, 239, 0.5)',
+            'glow-teal': '0 0 20px -5px rgba(0, 217, 192, 0.5)',
+            'card-float': '0 20px 40px -15px rgba(13, 2, 33, 0.8)',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-medium': 'float 4.5s ease-in-out infinite reverse',
+            'float-fast': 'float 3.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'gradient-x': 'gradientX 6s ease infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+            },
+            gradientX: {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 & Babel & Canvas Confetti & Lucide -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0221;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2D1B4E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+
+    /* Glassmorphism Styles */
+    .glass-card {
+      background: rgba(23, 16, 43, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.15);
+    }
+    .glass-card:hover {
+      border-color: rgba(217, 70, 239, 0.35);
+    }
+    .glass-nav {
+      background: rgba(13, 2, 33, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(120deg, #7C3AED 0%, #D946EF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-text-alt {
+      background: linear-gradient(120deg, #D946EF 0%, #00D9C0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grid pattern background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+    }
+
+    /* Floating card 3D tilt perspective */
+    .card-perspective {
+      perspective: 1000px;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0D0221] text-[#F5F3FF] font-body selection:bg-[#D946EF] selection:text-white overflow-x-hidden antialiased">
+  <div id="root"></div>
+
+  <!-- Main React Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // --- High-Reliability SVG Icons for Brands & Controls ---
+    const GitHubIcon = ({ size = 18, className = "" }) => (
+      <svg className={`fill-current ${className}`} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+      </svg>
+    );
+
+    const LinkedInIcon = ({ size = 18, className = "" }) => (
+      <svg className={`fill-current ${className}`} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      </svg>
+    );
+
+    // --- Lucide Icon Helper for Standard Icons ---
+    const Icon = ({ name, size = 20, className = "" }) => {
+      const iconRef = useRef(null);
+      useEffect(() => {
+        if (window.lucide && iconRef.current) {
+          window.lucide.createIcons({
+            attrs: {
+              class: className,
+              width: size,
+              height: size
+            },
+            nameAttr: 'data-lucide'
+          });
+        }
+      }, [name, size, className]);
+
+      return <i ref={iconRef} data-lucide={name} className={`inline-block align-middle ${className}`} style={{ width: size, height: size }}></i>;
+    };
+
+    // --- Core Portfolio Data ---
+    const PORTFOLIO_DATA = {
+      name: "CHETNA BHATI",
+      title: "Software Developer",
+      tagline: "Software Developer — full-stack ready, detail-obsessed",
+      bio: "I'm a B.Tech Information Technology graduate (Class of 2026) with a strong foundation in Java, React.js, and full-stack development. Over the past two years, I've worked as a Web Developer Intern and later as a Web & Backend Developer, building responsive applications, integrating REST APIs, and writing clean, scalable code. I enjoy solving tricky problems, learning new technologies quickly, and turning ideas into real, working software — and I'm currently sharpening my backend skills with Node.js and Spring Boot.",
+      educationShort: {
+        degree: "Bachelor of Engineering — B.Tech in Information Technology",
+        institution: "KDK College of Engineering, RashtraSant Tukdoji Maharaj University, Nagpur",
+        duration: "2022 — 2026"
+      },
+      contacts: {
+        email: "chetnabhati863@gmail.com",
+        phone: "+91 7020716985",
+        location: "Nagpur, Maharashtra, India",
+        linkedin: "https://linkedin.com/in/chetna-bhati-60b136277",
+        linkedinDisplay: "linkedin.com/in/chetna-bhati-60b136277",
+        github: "https://github.com/Chetna-Bhati",
+        githubDisplay: "github.com/Chetna-Bhati",
+        whatsapp: "https://wa.me/917020716985?text=Hi%20Chetna,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
+      },
+      stats: [
+        { value: "5+", label: "Projects", icon: "folder-git-2" },
+        { value: "5", label: "Certifications", icon: "award" },
+        { value: "2+", label: "Yrs Learning", icon: "code" },
+        { value: "10+", label: "Technologies", icon: "cpu" }
+      ],
+      corePills: [
+        { label: "JAVA", bg: "from-[#FF5E62] to-[#FF9966]" },
+        { label: "REACT", bg: "from-[#00C9FF] to-[#92FE9D]" },
+        { label: "NODE.JS", bg: "from-[#11998E] to-[#38EF7D]" },
+        { label: "MYSQL", bg: "from-[#7C3AED] to-[#D946EF]" }
+      ],
+      heroBullets: [
+        "Full-Stack Ready",
+        "Responsive Design",
+        "API Integration",
+        "Fast & Optimized"
+      ],
+      services: [
+        {
+          id: "01",
+          title: "Frontend Development",
+          desc: "Building responsive, interactive UIs with React.js, HTML, CSS, and Tailwind.",
+          tech: ["React.js", "Tailwind CSS", "HTML5", "CSS3"]
+        },
+        {
+          id: "02",
+          title: "Backend Development",
+          desc: "Node.js services, REST APIs, and database-driven application logic.",
+          tech: ["Node.js", "Express.js", "REST APIs", "Java"]
+        },
+        {
+          id: "03",
+          title: "Full-Stack Integration",
+          desc: "Connecting frontend and backend with clean, well-structured API design.",
+          tech: ["API Design", "JSON", "State Management", "Full-Stack"]
+        },
+        {
+          id: "04",
+          title: "Database Design",
+          desc: "Structuring and querying data efficiently with MySQL.",
+          tech: ["MySQL", "SQL Querying", "Database Design", "DBMS"]
+        }
+      ],
+      primarySkills: [
+        { name: "Java", percent: 85, color: "#FF7849" },
+        { name: "React", percent: 90, color: "#00D9C0" },
+        { name: "Node.js", percent: 80, color: "#38EF7D" },
+        { name: "MySQL", percent: 85, color: "#D946EF" },
+        { name: "Git", percent: 88, color: "#7C3AED" }
+      ],
+      secondarySkills: [
+        "C", "C++", "HTML", "CSS", "Bootstrap", "REST APIs", "JSON", "OOP", "DBMS", "Algorithms"
+      ],
+      projects: [
+        {
+          id: 1,
+          title: "Portfolio Website",
+          subtitle: "Modern Responsive Developer Showcase",
+          category: "Frontend / React",
+          desc: "Developed a modern and responsive Developer Portfolio Website using React.js to showcase projects, technical skills, certifications, and professional experience. Implemented interactive UI components, smooth animations, and optimized layouts across devices.",
+          tags: ["React.js", "Tailwind CSS", "Framer Motion", "Responsive Design"],
+          metrics: "100% Responsive · Smooth Animations",
+          github: "https://github.com/Chetna-Bhati",
+          color: "from-[#7C3AED] to-[#D946EF]",
+          icon: "globe"
+        },
+        {
+          id: 2,
+          title: "NewsMonkey",
+          subtitle: "Real-Time Category News Aggregator Web App",
+          category: "React / News API",
+          desc: "Developed a real-time news aggregator web application using React.js and the Fetch API, delivering day-to-day news updates across multiple categories (business, sports, entertainment, technology, and more). Implemented dynamic API integration, infinite scroll/pagination, and a clean, responsive UI.",
+          tags: ["React.js", "Fetch API", "News API", "Infinite Scroll", "Responsive UI"],
+          metrics: "Live Real-Time Feed · Multi-Category Support",
+          github: "https://github.com/Chetna-Bhati",
+          color: "from-[#8A2387] to-[#F27121]",
+          icon: "newspaper"
+        },
+        {
+          id: 3,
+          title: "Agriculture Prediction And Management System",
+          subtitle: "AI/Data-Driven Crop Advisory Platform",
+          category: "Python / Data",
+          desc: "Developed using Python to analyze agricultural data and assist in crop prediction and farm management, improving decision-making and efficiency.",
+          tags: ["Python", "Data Analytics", "Machine Learning", "MySQL"],
+          metrics: "Accurate Crop Recommendations · Real-time Analytics",
+          github: "https://github.com/Chetna-Bhati",
+          color: "from-[#11998E] to-[#38EF7D]",
+          icon: "sprout"
+        },
+        {
+          id: 4,
+          title: "TextUtils Application",
+          subtitle: "Text Utility & Analysis Web Tool",
+          category: "React / Tools",
+          desc: "React.js web app with text conversion, word counting, character analysis, and formatting features in a responsive interface.",
+          tags: ["React.js", "JavaScript", "CSS3", "Regex"],
+          metrics: "Instant Text Metrics · Clipboard Actions",
+          github: "https://github.com/Chetna-Bhati",
+          color: "from-[#00C9FF] to-[#92FE9D]",
+          icon: "file-text"
+        },
+        {
+          id: 5,
+          title: "Salary Management System",
+          subtitle: "Corporate Payroll & Records Management",
+          category: "Full-Stack / Database",
+          desc: "Manages employee salary records, payroll calculations, and employee details with an organized, user-friendly interface.",
+          tags: ["Node.js", "MySQL", "Express", "Database"],
+          metrics: "Automated Calculations · Secure Records",
+          github: "https://github.com/Chetna-Bhati",
+          color: "from-[#FF5E62] to-[#FF9966]",
+          icon: "calculator"
+        }
+      ],
+      experience: [
+        {
+          role: "Web & Backend Developer",
+          company: "DX4 IT Solution Pvt. Ltd.",
+          period: "2025 – 2026",
+          desc: "Building responsive web applications and scalable backend functionalities, working with modern web technologies to improve performance, API integration, and user experience."
+        },
+        {
+          role: "Web Developer Intern",
+          company: "CrescentWeb Technology",
+          period: "2023 – 2024",
+          desc: "Developed responsive, user-friendly web applications using modern frontend technologies. Collaborated with the team to design, debug, and optimize website features."
+        }
+      ],
+      education: {
+        degree: "B.Tech, Information Technology",
+        college: "KDK College of Engineering",
+        period: "2022 – 2026",
+        university: "RashtraSant Tukdoji Maharaj University, Nagpur"
+      },
+      certifications: [
+        { title: "Frontend Development and Training", year: "2025–2026", issuer: "Epsilon Coders Hub" },
+        { title: "Java SE - Core Java Programming", year: "2025", issuer: "Epsilon Coders Hub" },
+        { title: "Java EE - Web Enterprise Application Development", year: "2025", issuer: "Epsilon Coders Hub" },
+        { title: "SQL & PL/SQL Database Querying", year: "2025", issuer: "Epsilon Coders Hub" },
+        { title: "Spring Framework & Spring Boot", year: "2025", issuer: "Epsilon Coders Hub" }
+      ]
+    };
+
+    // --- Component: Background Ambient Glows ---
+    const BackgroundGlow = () => (
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-grid-pattern opacity-40"></div>
+        <div className="absolute -top-[15%] -right-[10%] w-[650px] h-[650px] rounded-full bg-gradient-to-br from-[#7C3AED]/20 to-[#D946EF]/25 blur-[130px] animate-pulse-glow"></div>
+        <div className="absolute top-[40%] -left-[15%] w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-[#7C3AED]/15 to-[#38EF7D]/10 blur-[140px]"></div>
+        <div className="absolute -bottom-[10%] right-[15%] w-[600px] h-[600px] rounded-full bg-gradient-to-t from-[#D946EF]/15 to-[#00D9C0]/15 blur-[150px]"></div>
+      </div>
+    );
+
+    // --- Component: Sticky Navbar ---
+    const Navbar = ({ activeSection }) => {
+      const [scrolled, setScrolled] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setScrolled(window.scrollY > 30);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const navLinks = [
+        { label: "Home", href: "#home" },
+        { label: "About", href: "#about" },
+        { label: "Services", href: "#services" },
+        { label: "Skills", href: "#skills" },
+        { label: "Work", href: "#work" },
+        { label: "Experience", href: "#experience" },
+        { label: "Contact", href: "#contact" }
+      ];
+
+      return (
+        <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 py-4 transition-all duration-300">
+          <nav className={`w-full max-w-5xl rounded-full px-5 py-2.5 flex items-center justify-between transition-all duration-300 ${
+            scrolled ? 'glass-nav shadow-glass border-white/10' : 'bg-[#17102B]/60 backdrop-blur-md border-white/5'
+          }`}>
+            {/* Logo */}
+            <a href="#home" className="flex items-center gap-2 group text-decoration-none">
+              <div className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center font-heading font-bold text-white text-sm shadow-glow-violet group-hover:scale-105 transition-transform">
+                CB
+              </div>
+              <span className="font-heading font-bold text-base tracking-wide text-textPrimary group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-primary transition-colors">
+                Chetna<span className="text-accentMagenta">.</span>
+              </span>
+            </a>
+
+            {/* Desktop Navigation Links */}
+            <div className="hidden md:flex items-center gap-1 bg-[#100824]/60 rounded-full px-3 py-1 border border-white/5">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.substring(1);
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                      isActive
+                        ? 'bg-gradient-primary text-white shadow-glow-violet font-semibold'
+                        : 'text-textSecondary hover:text-textPrimary hover:bg-white/5'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Right Action Button */}
+            <div className="hidden sm:flex items-center gap-3">
+              <a
+                href="#contact"
+                className="px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-primary text-white shadow-glow-magenta hover:shadow-glow-violet transition-all duration-300 hover:scale-105"
+              >
+                Hire Me
+              </a>
+            </div>
+
+            {/* Mobile Hamburger */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 text-textSecondary hover:text-textPrimary focus:outline-none"
+            >
+              <Icon name={mobileMenuOpen ? "x" : "menu"} size={22} />
+            </button>
+          </nav>
+
+          {/* Mobile Menu Dropdown */}
+          {mobileMenuOpen && (
+            <div className="md:hidden fixed top-20 left-4 right-4 glass-card rounded-2xl p-5 border border-white/10 shadow-2xl z-50 flex flex-col gap-3">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-white/5 transition-colors flex items-center justify-between"
+                >
+                  <span>{link.label}</span>
+                  <Icon name="chevron-right" size={16} className="text-textMuted" />
+                </a>
+              ))}
+              <div className="pt-2 border-t border-white/10">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full text-center py-2.5 rounded-xl text-xs font-semibold bg-gradient-primary text-white shadow-glow-magenta"
+                >
+                  Contact Me
+                </a>
+              </div>
+            </div>
+          )}
+        </header>
+      );
+    };
+
+    // --- Component: Hero Section with 3D Character & Floating Browser Cards ---
+    const Hero = () => {
+      return (
+        <section id="home" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
+          <div className="container max-w-6xl mx-auto px-4 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+              
+              {/* LEFT SIDE: Content + 3D Character Illustration (7 cols) */}
+              <div className="lg:col-span-7 flex flex-col justify-center relative">
+                
+                {/* 1. Small Pill Badge */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F143B] border border-[#7C3AED]/40 text-xs font-semibold text-[#F5F3FF] w-max mb-4 shadow-glow-violet/30 hover:border-accentMagenta transition-colors">
+                  <span className="w-2 h-2 rounded-full bg-accentTeal animate-ping inline-block"></span>
+                  <Icon name="play-circle" size={13} className="text-accentTeal" />
+                  <span className="tracking-wider uppercase text-[11px] text-[#00D9C0] font-bold">PORTFOLIO</span>
+                </div>
+
+                {/* 2. Giant Bold Name with Gradient Accent Dot */}
+                <h1 className="font-heading font-extrabold text-4xl sm:text-6xl xl:text-7xl tracking-tight text-textPrimary leading-none mb-3">
+                  CHETNA BHATI
+                  <span className="inline-block ml-1 text-transparent bg-clip-text bg-gradient-primary">.</span>
+                </h1>
+
+                {/* 3. Core Stack Gradient Pills Row */}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {PORTFOLIO_DATA.corePills.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className={`px-3.5 py-1 rounded-full text-xs font-bold text-white shadow-md bg-gradient-to-r ${pill.bg} hover:scale-105 transition-transform cursor-default`}
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+
+                {/* 4. Subheading */}
+                <p className="text-lg sm:text-xl font-subheading font-medium text-[#D1CEE2] mb-4">
+                  {PORTFOLIO_DATA.tagline}
+                </p>
+
+                {/* 5. Four Short Bullet Points with Gradient Dots */}
+                <div className="grid grid-cols-2 gap-2.5 mb-6 max-w-lg">
+                  {PORTFOLIO_DATA.heroBullets.map((bullet, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-textSecondary font-medium">
+                      <span className="w-2 h-2 rounded-full bg-gradient-primary shadow-glow-magenta shrink-0"></span>
+                      <span>{bullet}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 3D Character Illustration Overlay (Anchored bottom-left, overlapping text slightly) */}
+                <div className="flex items-center gap-4 p-3 rounded-2xl glass-card border border-white/10 bg-[#17102B]/85 max-w-md shadow-card-float mb-6">
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-accentMagenta/30 shadow-glow-magenta/30 bg-[#0D0221]">
+                    <img
+                      src="assets/hero-character.jpg"
+                      alt="3D illustrated cartoon character representing Chetna Bhati giving a thumbs up"
+                      className="w-full h-full object-cover object-center transform hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D0221]/60 via-transparent to-transparent pointer-events-none"></div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className="w-2 h-2 rounded-full bg-accentTeal animate-ping"></span>
+                      <span className="text-[11px] font-bold text-accentTeal uppercase tracking-wider">Chetna Bhati</span>
+                    </div>
+                    <p className="text-xs text-textSecondary leading-relaxed">
+                      "Passionate about turning complex requirements into clean, high-performance software."
+                    </p>
+                  </div>
+                </div>
+
+                {/* Call-to-action buttons */}
+                <div className="flex flex-wrap items-center gap-3 mb-6">
+                  <a
+                    href="#work"
+                    className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-gradient-primary text-white shadow-glow-magenta hover:shadow-glow-violet hover:scale-105 transition-all duration-300 flex items-center gap-2"
+                  >
+                    <span>View Projects</span>
+                    <Icon name="arrow-down" size={15} />
+                  </a>
+                  <a
+                    href="#contact"
+                    className="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold glass-card text-textPrimary border border-white/10 hover:border-accentMagenta/50 hover:bg-white/5 hover:scale-105 transition-all duration-300 flex items-center gap-2"
+                  >
+                    <span>Get in Touch</span>
+                    <Icon name="mail" size={15} />
+                  </a>
+                </div>
+
+                {/* 6. Stats Row Below: 4 Small Glass Stat Cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
+                  {PORTFOLIO_DATA.stats.map((stat, idx) => (
+                    <div
+                      key={idx}
+                      className="glass-card rounded-xl p-3 text-center border border-white/5 hover:border-accentViolet/40 transition-all duration-300 group hover:-translate-y-1"
+                    >
+                      <div className="text-xl sm:text-2xl font-heading font-extrabold gradient-text group-hover:scale-105 transition-transform">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] text-textSecondary font-medium mt-0.5">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+
+              {/* RIGHT SIDE: Stacked, Layered Floating Browser Mockup Cards (5 cols) */}
+              <div className="lg:col-span-5 relative flex justify-center items-center py-6 lg:py-0 card-perspective">
+                
+                {/* Ambient blob glow */}
+                <div className="absolute w-72 h-72 rounded-full bg-gradient-to-r from-accentViolet/30 to-accentMagenta/30 blur-[90px] pointer-events-none"></div>
+
+                {/* Floating Cards Canvas */}
+                <div className="relative w-full max-w-md h-[440px] flex flex-col justify-center items-center">
+                  
+                  {/* CARD 1 (Top / Skills Preview) - Rotated -3 deg */}
+                  <div className="absolute top-2 w-[88%] sm:w-[92%] glass-card rounded-2xl p-4 border border-[#7C3AED]/30 shadow-card-float animate-float-slow transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-300 cursor-pointer">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+                        <span className="text-[11px] text-textMuted font-mono ml-2">skills.config.ts</span>
+                      </div>
+                      <span className="text-[10px] uppercase font-bold text-accentTeal bg-accentTeal/10 px-2 py-0.5 rounded">Core Tech</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div>
+                        <div className="flex justify-between text-xs font-semibold mb-1">
+                          <span className="flex items-center gap-1.5 text-textPrimary"><Icon name="atom" size={13} className="text-cyan-400" /> React.js</span>
+                          <span className="text-accentMagenta font-mono">90%</span>
+                        </div>
+                        <div className="w-full bg-[#100824] h-1.5 rounded-full overflow-hidden">
+                          <div className="bg-gradient-to-r from-[#00C9FF] to-[#D946EF] h-full rounded-full w-[90%]"></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-xs font-semibold mb-1">
+                          <span className="flex items-center gap-1.5 text-textPrimary"><Icon name="coffee" size={13} className="text-orange-400" /> Java / Spring</span>
+                          <span className="text-accentViolet font-mono">85%</span>
+                        </div>
+                        <div className="w-full bg-[#100824] h-1.5 rounded-full overflow-hidden">
+                          <div className="bg-gradient-to-r from-[#FF5E62] to-[#7C3AED] h-full rounded-full w-[85%]"></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-xs font-semibold mb-1">
+                          <span className="flex items-center gap-1.5 text-textPrimary"><Icon name="database" size={13} className="text-emerald-400" /> MySQL & DBMS</span>
+                          <span className="text-accentTeal font-mono">85%</span>
+                        </div>
+                        <div className="w-full bg-[#100824] h-1.5 rounded-full overflow-hidden">
+                          <div className="bg-gradient-to-r from-[#11998E] to-[#00D9C0] h-full rounded-full w-[85%]"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CARD 2 (Middle / Project Snapshot) - Rotated +2 deg */}
+                  <div className="absolute top-36 w-[94%] sm:w-[98%] glass-card rounded-2xl p-4 border border-[#D946EF]/30 shadow-2xl animate-float-medium transform rotate-2 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-300 cursor-pointer bg-[#1A1133]/90">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+                        <span className="text-[11px] text-textMuted font-mono ml-2">projects/newsmonkey</span>
+                      </div>
+                      <span className="text-[10px] font-bold text-accentMagenta bg-accentMagenta/10 px-2 py-0.5 rounded">Featured App</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8A2387] to-[#F27121] flex items-center justify-center shrink-0 text-white shadow-glow-magenta">
+                        <Icon name="newspaper" size={20} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="text-sm font-heading font-bold text-textPrimary truncate">NewsMonkey Web App</h4>
+                        <p className="text-[11px] text-textSecondary line-clamp-2 mt-0.5">
+                          Real-time news aggregator with category exploration, infinite scroll, and dynamic Fetch API integration.
+                        </p>
+                        <div className="flex gap-1.5 mt-2">
+                          <span className="text-[9px] bg-white/5 border border-white/10 px-2 py-0.5 rounded text-textSecondary">React.js</span>
+                          <span className="text-[9px] bg-white/5 border border-white/10 px-2 py-0.5 rounded text-textSecondary">News API</span>
+                          <span className="text-[9px] bg-white/5 border border-white/10 px-2 py-0.5 rounded text-textSecondary">Fetch API</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CARD 3 (Bottom / Experience & Cert Badge) - Rotated -1 deg */}
+                  <div className="absolute top-72 w-[88%] sm:w-[92%] glass-card rounded-2xl p-4 border border-[#00D9C0]/30 shadow-card-float animate-float-fast transform -rotate-1 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-300 cursor-pointer bg-[#140D2A]/90">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
+                      <div className="flex items-center gap-2">
+                        <Icon name="briefcase" size={14} className="text-accentTeal" />
+                        <span className="text-xs font-bold text-textPrimary">DX4 IT Solution Pvt. Ltd.</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-textMuted">2025–2026</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs font-medium text-textSecondary">Web & Backend Developer</p>
+                        <p className="text-[10px] text-accentTeal mt-0.5">5x Certified by Epsilon Coders Hub</p>
+                      </div>
+                      <div className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center text-white shadow-glow-magenta">
+                        <Icon name="award" size={16} />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: About Section ---
+    const About = () => {
+      return (
+        <section id="about" className="py-20 relative">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
+            
+            {/* Section Header */}
+            <div className="text-center mb-14">
+              <span className="text-xs font-bold text-accentTeal uppercase tracking-widest bg-accentTeal/10 px-3.5 py-1 rounded-full border border-accentTeal/20">
+                About Me
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                Building With <span className="gradient-text">Precision & Passion</span>
+              </h2>
+            </div>
+
+            {/* Split Grid: Left Bio / Right Education Card */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+              
+              {/* Left Column: Bio Narrative (7 cols) */}
+              <div className="md:col-span-7 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-white/10 hover:border-accentViolet/40 transition-all duration-300">
+                <div>
+                  <div className="flex items-center gap-2 mb-4 text-accentMagenta font-semibold text-sm">
+                    <Icon name="user" size={18} />
+                    <span>Who I Am</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-textPrimary leading-relaxed mb-4">
+                    {PORTFOLIO_DATA.bio}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-white/10">
+                  <div>
+                    <span className="text-xs text-textMuted block">Location</span>
+                    <span className="text-sm font-semibold text-textPrimary flex items-center gap-1.5 mt-0.5">
+                      <Icon name="map-pin" size={14} className="text-accentMagenta" /> Nagpur, Maharashtra
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-textMuted block">Opportunity</span>
+                    <span className="text-sm font-semibold text-accentTeal flex items-center gap-1.5 mt-0.5">
+                      <span className="w-2 h-2 rounded-full bg-accentTeal animate-pulse"></span> Full-Time / Intern
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Education Card with Gradient Left Border (5 cols) */}
+              <div className="md:col-span-5 glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-white/10 border-l-4 border-l-accentMagenta flex flex-col justify-between hover:border-accentMagenta transition-all duration-300 group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accentMagenta/10 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center text-white shadow-glow-magenta">
+                      <Icon name="graduation-cap" size={20} />
+                    </div>
+                    <span className="text-xs font-mono text-accentTeal font-bold bg-[#140D2A] px-2.5 py-1 rounded-full border border-accentTeal/20">
+                      2022 — 2026
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-heading font-bold text-textPrimary leading-snug mb-2 group-hover:text-accentMagenta transition-colors">
+                    Bachelor of Engineering — B.Tech
+                  </h3>
+                  <p className="text-xs font-semibold text-accentTeal mb-3">
+                    Information Technology
+                  </p>
+                  
+                  <p className="text-xs text-textSecondary leading-relaxed mb-4">
+                    <strong className="text-textPrimary">KDK College of Engineering</strong><br />
+                    RashtraSant Tukdoji Maharaj University, Nagpur
+                  </p>
+
+                  <div className="bg-[#100824]/60 rounded-xl p-3 border border-white/5">
+                    <span className="text-[11px] font-semibold text-textMuted block mb-1">Key Disciplines</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="text-[10px] bg-white/5 px-2 py-0.5 rounded text-textSecondary">Data Structures</span>
+                      <span className="text-[10px] bg-white/5 px-2 py-0.5 rounded text-textSecondary">OOP (Java)</span>
+                      <span className="text-[10px] bg-white/5 px-2 py-0.5 rounded text-textSecondary">DBMS / MySQL</span>
+                      <span className="text-[10px] bg-white/5 px-2 py-0.5 rounded text-textSecondary">Web Technologies</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-xs text-textMuted">Graduation Year</span>
+                  <span className="text-xs font-semibold text-textPrimary">2026</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: "My Quality Services" Section ---
+    const Services = () => {
+      return (
+        <section id="services" className="py-20 relative">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
+            
+            {/* Section Header */}
+            <div className="text-center mb-14">
+              <span className="text-xs font-bold text-accentMagenta uppercase tracking-widest bg-accentMagenta/10 px-3.5 py-1 rounded-full border border-accentMagenta/20">
+                What I Offer
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                My Quality <span className="gradient-text">Services</span>
+              </h2>
+            </div>
+
+            {/* Numbered Glass Panel Rows (01–04) with Slide-Right Hover Effect */}
+            <div className="space-y-4">
+              {PORTFOLIO_DATA.services.map((service) => (
+                <div
+                  key={service.id}
+                  className="group glass-card rounded-2xl p-6 sm:p-7 border border-white/10 hover:border-accentMagenta/50 transition-all duration-300 hover:translate-x-2.5 shadow-glass cursor-pointer"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    
+                    {/* Left: Number Badge + Details */}
+                    <div className="flex items-start gap-4 sm:gap-6 flex-1">
+                      <span className="text-2xl sm:text-3xl font-heading font-extrabold gradient-text bg-gradient-primary px-3 py-1 rounded-xl bg-white/5 border border-white/10 shrink-0 group-hover:scale-110 group-hover:shadow-glow-magenta transition-all">
+                        {service.id}
+                      </span>
+                      
+                      <div className="space-y-1.5 flex-1">
+                        <h3 className="text-lg sm:text-xl font-heading font-bold text-textPrimary group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-primary transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-textSecondary leading-relaxed max-w-2xl">
+                          {service.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Right: Tech Stack Pills & Arrow */}
+                    <div className="flex items-center justify-between sm:justify-end gap-3 sm:pl-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-white/5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {service.tech.map((t) => (
+                          <span key={t} className="text-[11px] font-medium bg-[#100824] text-textSecondary px-2.5 py-1 rounded-lg border border-white/5 group-hover:border-accentViolet/30 transition-colors">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-textMuted group-hover:text-white group-hover:bg-gradient-primary transition-all group-hover:translate-x-1">
+                        <Icon name="arrow-right" size={16} />
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: "My Skills" Section ---
+    const Skills = () => {
+      return (
+        <section id="skills" className="py-20 relative">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
+            
+            {/* Section Header */}
+            <div className="text-center mb-14">
+              <span className="text-xs font-bold text-accentTeal uppercase tracking-widest bg-accentTeal/10 px-3.5 py-1 rounded-full border border-accentTeal/20">
+                Core Competencies
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                My <span className="gradient-text">Skills</span>
+              </h2>
+            </div>
+
+            {/* 1. Circular Gradient-Ring Progress Badges for: Java, React, Node.js, MySQL, Git */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-12">
+              {PORTFOLIO_DATA.primarySkills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="glass-card rounded-2xl p-5 text-center flex flex-col items-center border border-white/10 hover:border-accentMagenta/50 hover:shadow-glow-magenta/30 hover:-translate-y-2 transition-all duration-300 group cursor-default"
+                >
+                  {/* Conic Ring Wrapper */}
+                  <div
+                    className="relative w-20 h-20 rounded-full flex items-center justify-center p-1.5 mb-3 transition-transform group-hover:scale-105"
+                    style={{
+                      background: `conic-gradient(${skill.color} ${skill.percent * 3.6}deg, #1E1533 0deg)`
+                    }}
+                  >
+                    {/* Inner Circle */}
+                    <div className="w-full h-full rounded-full bg-[#130B24] flex flex-col items-center justify-center shadow-inner">
+                      <span className="text-base font-heading font-extrabold text-textPrimary">
+                        {skill.percent}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="text-sm font-heading font-bold text-textPrimary group-hover:text-accentMagenta transition-colors">
+                    {skill.name}
+                  </h3>
+                </div>
+              ))}
+            </div>
+
+            {/* 2. Smaller Pill Chips for the rest: C, C++, HTML, CSS, Bootstrap, REST APIs, JSON, OOP, DBMS, Algorithms */}
+            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 text-center">
+              <h3 className="text-sm font-heading font-bold text-textPrimary mb-4 uppercase tracking-wider">
+                Additional Technologies & Knowledge
+              </h3>
+
+              <div className="flex flex-wrap justify-center gap-2.5">
+                {PORTFOLIO_DATA.secondarySkills.map((skill) => (
+                  <div
+                    key={skill}
+                    className="px-4 py-2 rounded-xl bg-[#100824]/90 border border-white/10 hover:border-accentMagenta/50 hover:bg-white/5 text-xs sm:text-sm font-medium text-textPrimary hover:text-transparent hover:bg-clip-text hover:bg-gradient-primary transition-all duration-200 flex items-center gap-2 group cursor-default"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accentTeal group-hover:bg-accentMagenta transition-colors"></span>
+                    <span>{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: "My Recent Works" Section ---
+    const Works = ({ onSelectProject }) => {
+      return (
+        <section id="work" className="py-20 relative">
+          <div className="container max-w-6xl mx-auto px-4 relative z-10">
+            
+            {/* Section Header */}
+            <div className="text-center mb-14">
+              <span className="text-xs font-bold text-accentMagenta uppercase tracking-widest bg-accentMagenta/10 px-3.5 py-1 rounded-full border border-accentMagenta/20">
+                Featured Projects
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                My Recent <span className="gradient-text">Works</span>
+              </h2>
+              <p className="text-sm text-textSecondary max-w-xl mx-auto mt-2">
+                Handcrafted projects demonstrating end-to-end full-stack capabilities, clean code, API integrations, and intuitive user experiences.
+              </p>
+            </div>
+
+            {/* Gallery Grid of Project Cards with Browser Frame Style Top Bar (5 Projects) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PORTFOLIO_DATA.projects.map((project, idx) => (
+                <div
+                  key={project.id}
+                  className={`group glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-accentMagenta/50 transition-all duration-500 hover:-translate-y-2.5 shadow-glass flex flex-col justify-between ${
+                    idx === 0 ? "lg:col-span-2" : ""
+                  }`}
+                >
+                  {/* Browser Mockup Top Bar with 3 Dots */}
+                  <div className="bg-[#100824] px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+                      <span className="text-[11px] text-textMuted font-mono ml-2">app://{project.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.dev</span>
+                    </div>
+                    <span className="text-[10px] font-semibold text-textSecondary bg-white/5 px-2 py-0.5 rounded">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {/* Project Banner Visual Header */}
+                  <div className="relative p-6 bg-gradient-to-br from-[#17102B] to-[#120A24] overflow-hidden border-b border-white/5">
+                    <div className={`absolute top-0 right-0 w-36 h-36 bg-gradient-to-br ${project.color} opacity-15 blur-2xl group-hover:opacity-30 transition-opacity`}></div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform`}>
+                        <Icon name={project.icon} size={24} />
+                      </div>
+                      <span className="text-xs font-mono font-bold text-accentTeal bg-accentTeal/10 px-2.5 py-1 rounded-full border border-accentTeal/20">
+                        {project.metrics.split('·')[0]}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-heading font-bold text-textPrimary group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs text-accentMagenta font-medium mt-0.5">
+                      {project.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">
+                      {project.desc}
+                    </p>
+
+                    {/* Tech Tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-medium bg-[#100824] text-textSecondary px-2.5 py-1 rounded-lg border border-white/5 group-hover:border-accentViolet/20 transition-colors"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Links */}
+                    <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                      <button
+                        onClick={() => onSelectProject(project)}
+                        className="text-xs font-semibold text-accentTeal hover:text-white flex items-center gap-1.5 transition-colors focus:outline-none"
+                      >
+                        <Icon name="info" size={14} />
+                        <span>Quick Info</span>
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-2 rounded-xl bg-white/5 hover:bg-gradient-primary hover:text-white text-textSecondary transition-all duration-300"
+                          title="View on GitHub"
+                        >
+                          <GitHubIcon size={16} />
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: Experience & Education Section (Two-Column) ---
+    const ExperienceEducation = () => {
+      return (
+        <section id="experience" className="py-20 relative">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
+            
+            {/* Section Header */}
+            <div className="text-center mb-14">
+              <span className="text-xs font-bold text-accentTeal uppercase tracking-widest bg-accentTeal/10 px-3.5 py-1 rounded-full border border-accentTeal/20">
+                Background
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                Experience & <span className="gradient-text">Education</span>
+              </h2>
+            </div>
+
+            {/* Two-Column Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              
+              {/* LEFT COLUMN: My Experience (6 Cols) */}
+              <div className="md:col-span-6 space-y-6">
+                <div className="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center text-white shadow-glow-violet">
+                    <Icon name="briefcase" size={16} />
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-textPrimary">
+                    My Experience
+                  </h3>
+                </div>
+
+                <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#7C3AED] before:via-[#D946EF] before:to-transparent">
+                  {PORTFOLIO_DATA.experience.map((exp, idx) => (
+                    <div key={idx} className="relative group">
+                      {/* Gradient Dot Marker */}
+                      <span className="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-gradient-primary shadow-glow-magenta border-2 border-[#0D0221] group-hover:scale-125 transition-transform"></span>
+                      
+                      <div className="glass-card rounded-2xl p-5 border border-white/10 hover:border-accentMagenta/40 transition-all duration-300 group-hover:-translate-y-1">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <h4 className="text-base font-heading font-bold text-textPrimary group-hover:text-accentMagenta transition-colors">
+                            {exp.role}
+                          </h4>
+                          <span className="text-xs font-mono font-bold text-accentMagenta shrink-0">
+                            {exp.period}
+                          </span>
+                        </div>
+                        
+                        <p className="text-xs font-semibold text-accentTeal mb-2">
+                          {exp.company}
+                        </p>
+                        
+                        <p className="text-xs text-textSecondary leading-relaxed">
+                          {exp.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN: My Education & Certifications (6 Cols) */}
+              <div className="md:col-span-6 space-y-6">
+                <div className="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#11998E] to-[#38EF7D] flex items-center justify-center text-white shadow-glow-teal">
+                    <Icon name="graduation-cap" size={16} />
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-textPrimary">
+                    My Education
+                  </h3>
+                </div>
+
+                {/* Main Degree Card */}
+                <div className="glass-card rounded-2xl p-5 border border-white/10 border-l-4 border-l-accentTeal hover:border-accentTeal transition-all duration-300">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-xs font-mono font-bold text-accentTeal">
+                      {PORTFOLIO_DATA.education.period}
+                    </span>
+                  </div>
+                  <h4 className="text-base font-heading font-bold text-textPrimary">
+                    {PORTFOLIO_DATA.education.degree}
+                  </h4>
+                  <p className="text-xs font-semibold text-textSecondary mt-1">
+                    {PORTFOLIO_DATA.education.college}
+                  </p>
+                  <p className="text-[11px] text-textMuted mt-0.5">
+                    {PORTFOLIO_DATA.education.university}
+                  </p>
+                </div>
+
+                {/* 5 Certifications List */}
+                <div className="space-y-3 pt-2">
+                  <h4 className="text-xs font-heading font-bold text-textPrimary uppercase tracking-wider flex items-center gap-1.5">
+                    <Icon name="award" size={14} className="text-accentMagenta" />
+                    Certifications (Epsilon Coders Hub)
+                  </h4>
+
+                  <div className="space-y-2">
+                    {PORTFOLIO_DATA.certifications.map((cert, idx) => (
+                      <div
+                        key={idx}
+                        className="glass-card rounded-xl p-3 border border-white/5 hover:border-accentMagenta/30 flex items-center justify-between gap-3 group transition-all"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-7 h-7 rounded-lg bg-[#100824] flex items-center justify-center text-accentMagenta shrink-0 group-hover:bg-gradient-primary group-hover:text-white transition-colors">
+                            <Icon name="check-circle-2" size={14} />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-textPrimary truncate group-hover:text-accentMagenta transition-colors">
+                              {cert.title}
+                            </p>
+                            <p className="text-[10px] text-textMuted">
+                              {cert.issuer}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="text-xs font-mono font-semibold text-accentTeal shrink-0">
+                          {cert.year}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: Contact Section & Form ---
+    const Contact = () => {
+      const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+      const [status, setStatus] = useState({ submitted: false, loading: false, error: "" });
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.name || !formData.email || !formData.message) {
+          setStatus({ submitted: false, loading: false, error: "Please fill in all fields." });
+          return;
+        }
+
+        setStatus({ submitted: false, loading: true, error: "" });
+
+        // Trigger celebration confetti
+        if (window.confetti) {
+          window.confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#7C3AED', '#D946EF', '#00D9C0', '#ffffff']
+          });
+        }
+
+        setTimeout(() => {
+          setStatus({ submitted: true, loading: false, error: "" });
+          setFormData({ name: "", email: "", message: "" });
+        }, 800);
+      };
+
+      return (
+        <section id="contact" className="py-20 relative">
+          <div className="container max-w-4xl mx-auto px-4 relative z-10">
+            
+            {/* Centered Glass Panel with Gradient Border */}
+            <div className="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden shadow-2xl">
+              
+              {/* Top ambient glow */}
+              <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-gradient-to-br from-accentViolet/25 to-accentMagenta/25 rounded-full blur-3xl pointer-events-none"></div>
+
+              {/* Header */}
+              <div className="text-center max-w-xl mx-auto mb-10 relative z-10">
+                <span className="text-xs font-bold text-accentTeal uppercase tracking-widest bg-accentTeal/10 px-3.5 py-1 rounded-full border border-accentTeal/20">
+                  Connect
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-textPrimary mt-3">
+                  Let's build something <span className="gradient-text">together</span>
+                </h2>
+              </div>
+
+              {/* Two-Column: Contact Details & Form */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start relative z-10">
+                
+                {/* Left: Contact Details */}
+                <div className="md:col-span-5 space-y-4">
+                  {/* Email */}
+                  <a
+                    href={`mailto:${PORTFOLIO_DATA.contacts.email}`}
+                    className="flex items-center gap-3.5 p-3.5 rounded-2xl glass-card border border-white/5 hover:border-accentMagenta/40 hover:bg-white/5 transition-all group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center text-white shadow-glow-magenta group-hover:scale-105 transition-transform">
+                      <Icon name="mail" size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] text-textMuted block">Email</span>
+                      <span className="text-xs font-bold text-textPrimary group-hover:text-accentMagenta transition-colors truncate block">
+                        {PORTFOLIO_DATA.contacts.email}
+                      </span>
+                    </div>
+                  </a>
+
+                  {/* Phone */}
+                  <a
+                    href={`tel:${PORTFOLIO_DATA.contacts.phone}`}
+                    className="flex items-center gap-3.5 p-3.5 rounded-2xl glass-card border border-white/5 hover:border-accentTeal/40 hover:bg-white/5 transition-all group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#11998E] to-[#38EF7D] flex items-center justify-center text-white shadow-glow-teal group-hover:scale-105 transition-transform">
+                      <Icon name="phone" size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] text-textMuted block">Phone</span>
+                      <span className="text-xs font-bold text-textPrimary group-hover:text-accentTeal transition-colors">
+                        {PORTFOLIO_DATA.contacts.phone}
+                      </span>
+                    </div>
+                  </a>
+
+                  {/* Location */}
+                  <div className="flex items-center gap-3.5 p-3.5 rounded-2xl glass-card border border-white/5">
+                    <div className="w-10 h-10 rounded-xl bg-[#100824] flex items-center justify-center text-accentMagenta">
+                      <Icon name="map-pin" size={18} />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-textMuted block">Location</span>
+                      <span className="text-xs font-bold text-textPrimary">
+                        Nagpur, Maharashtra
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Social Chips (LinkedIn & GitHub) */}
+                  <div className="pt-2 flex gap-2">
+                    <a
+                      href={PORTFOLIO_DATA.contacts.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl glass-card text-xs font-semibold text-textSecondary hover:text-white hover:border-accentViolet/50 transition-colors group"
+                    >
+                      <LinkedInIcon size={15} className="group-hover:text-[#0A66C2] transition-colors" />
+                      <span>LinkedIn</span>
+                    </a>
+                    <a
+                      href={PORTFOLIO_DATA.contacts.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl glass-card text-xs font-semibold text-textSecondary hover:text-white hover:border-accentMagenta/50 transition-colors group"
+                    >
+                      <GitHubIcon size={15} className="group-hover:text-white transition-colors" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right: Simple Contact Form (Name, Email, Message) */}
+                <div className="md:col-span-7 bg-[#100824]/80 rounded-2xl p-6 border border-white/10">
+                  {status.submitted ? (
+                    <div className="py-8 text-center space-y-3">
+                      <div className="w-14 h-14 rounded-full bg-gradient-primary flex items-center justify-center text-white shadow-glow-magenta mx-auto">
+                        <Icon name="check" size={28} />
+                      </div>
+                      <h4 className="text-lg font-heading font-bold text-textPrimary">Message Sent!</h4>
+                      <p className="text-xs text-textSecondary max-w-xs mx-auto">
+                        Thank you for reaching out, Chetna will connect with you soon.
+                      </p>
+                      <button
+                        onClick={() => setStatus({ submitted: false, loading: false, error: "" })}
+                        className="mt-4 px-5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors"
+                      >
+                        Send Another
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      {status.error && (
+                        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium">
+                          {status.error}
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="block text-xs font-medium text-textSecondary mb-1">Name</label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder="Your Name"
+                          className="w-full bg-[#1A1133] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-textPrimary placeholder-textMuted focus:outline-none focus:border-accentMagenta focus:ring-1 focus:ring-accentMagenta transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-textSecondary mb-1">Email</label>
+                        <input
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="your.email@example.com"
+                          className="w-full bg-[#1A1133] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-textPrimary placeholder-textMuted focus:outline-none focus:border-accentMagenta focus:ring-1 focus:ring-accentMagenta transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-textSecondary mb-1">Message</label>
+                        <textarea
+                          rows={4}
+                          required
+                          value={formData.message}
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                          placeholder="Your message here..."
+                          className="w-full bg-[#1A1133] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-textPrimary placeholder-textMuted focus:outline-none focus:border-accentMagenta focus:ring-1 focus:ring-accentMagenta transition-all resize-none"
+                        ></textarea>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={status.loading}
+                        className="w-full py-3 rounded-full text-xs sm:text-sm font-bold bg-gradient-primary text-white shadow-glow-magenta hover:shadow-glow-violet hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2"
+                      >
+                        {status.loading ? (
+                          <span>Sending...</span>
+                        ) : (
+                          <>
+                            <span>Send a message</span>
+                            <Icon name="send" size={16} />
+                          </>
+                        )}
+                      </button>
+                    </form>
+                  )}
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // --- Component: WhatsApp Floating Button ---
+    const WhatsAppButton = () => {
+      const [showTooltip, setShowTooltip] = useState(false);
+
+      return (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+          {/* Hover Tooltip */}
+          {showTooltip && (
+            <div className="hidden sm:block px-3 py-1.5 rounded-xl bg-[#17102B] text-xs font-semibold text-white border border-[#25D366]/40 shadow-2xl">
+              Chat on WhatsApp
+            </div>
+          )}
+
+          {/* Floating Action Button */}
+          <a
+            href={PORTFOLIO_DATA.contacts.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={() => setShowTooltip(true)}
+            onMouseLeave={() => setShowTooltip(false)}
+            aria-label="Chat on WhatsApp"
+            className="relative group w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
+          >
+            {/* Pulsing ring animation at rest */}
+            <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-75 animate-ping pointer-events-none"></span>
+            
+            {/* WhatsApp SVG */}
+            <svg
+              className="w-7 h-7 fill-current relative z-10"
+              viewBox="0 0 24 24"
+            >
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+          </a>
+        </div>
+      );
+    };
+
+    // --- Component: Footer ---
+    const Footer = () => {
+      const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      return (
+        <footer className="border-t border-white/10 bg-[#090117] py-10 relative z-10">
+          <div className="container max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            {/* Left Copyright Text */}
+            <div className="text-center sm:text-left">
+              <p className="text-xs sm:text-sm text-textSecondary">
+                Created by <strong className="text-textPrimary font-semibold">Chetna Bhati</strong>
+              </p>
+            </div>
+
+            {/* Bottom Right Icons: GitHub, LinkedIn, Message/WhatsApp, Email & Back to Top */}
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              {/* GitHub */}
+              <a
+                href={PORTFOLIO_DATA.contacts.github}
+                target="_blank"
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-textSecondary hover:text-white hover:bg-gradient-primary transition-all duration-300"
+                title="GitHub Profile"
+              >
+                <GitHubIcon size={16} />
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={PORTFOLIO_DATA.contacts.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-textSecondary hover:text-white hover:bg-gradient-primary transition-all duration-300"
+                title="LinkedIn Profile"
+              >
+                <LinkedInIcon size={16} />
+              </a>
+
+              {/* WhatsApp / Message */}
+              <a
+                href={PORTFOLIO_DATA.contacts.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-textSecondary hover:text-white hover:bg-[#25D366] transition-all duration-300"
+                title="Message on WhatsApp"
+              >
+                <Icon name="message-circle" size={16} />
+              </a>
+
+              {/* Email */}
+              <a
+                href={`mailto:${PORTFOLIO_DATA.contacts.email}`}
+                className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-textSecondary hover:text-white hover:bg-gradient-primary transition-all duration-300"
+                title="Send Email"
+              >
+                <Icon name="mail" size={16} />
+              </a>
+
+              {/* Back to Top */}
+              <button
+                onClick={scrollToTop}
+                aria-label="Back to Top"
+                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-textSecondary hover:text-white transition-all ml-1.5"
+              >
+                <Icon name="arrow-up" size={16} />
+              </button>
+            </div>
+
+          </div>
+        </footer>
+      );
+    };
+
+    // --- Component: Interactive Project Modal ---
+    const ProjectModal = ({ project, onClose }) => {
+      if (!project) return null;
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <div className="relative w-full max-w-2xl glass-card rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-[#140D2A]">
+            
+            {/* Modal Top Bar */}
+            <div className="bg-[#100824] px-5 py-3 border-b border-white/10 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+                <span className="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                <span className="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+                <span className="text-xs text-textMuted font-mono ml-2">project-preview</span>
+              </div>
+              <button
+                onClick={onClose}
+                className="p-1 rounded-lg text-textSecondary hover:text-white hover:bg-white/10 transition-colors"
+              >
+                <Icon name="x" size={18} />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="p-6 sm:p-8 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.color} flex items-center justify-center text-white shadow-glow-magenta`}>
+                  <Icon name={project.icon} size={24} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-heading font-bold text-textPrimary">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-accentMagenta">{project.subtitle}</p>
+                </div>
+              </div>
+
+              <div className="bg-[#100824]/60 rounded-xl p-4 border border-white/5">
+                <h4 className="text-xs font-bold text-accentTeal uppercase tracking-wider mb-1">Description</h4>
+                <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">
+                  {project.desc}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold text-textPrimary uppercase tracking-wider mb-2">Technologies Used</h4>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((t) => (
+                    <span key={t} className="px-3 py-1 rounded-lg bg-[#100824] text-xs text-textSecondary border border-white/10">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-2 rounded-xl glass-card text-xs font-bold text-textPrimary hover:bg-white/10 transition-colors flex items-center gap-1.5"
+                >
+                  <GitHubIcon size={15} />
+                  <span>GitHub Repo</span>
+                </a>
+                <button
+                  onClick={onClose}
+                  className="px-5 py-2 rounded-xl bg-gradient-primary text-xs font-bold text-white shadow-glow-magenta hover:shadow-glow-violet transition-all"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    };
+
+    // --- Main App Component ---
+    const App = () => {
+      const [activeSection, setActiveSection] = useState("home");
+      const [selectedProject, setSelectedProject] = useState(null);
+
+      // Scroll Spy for Navbar Active Item
+      useEffect(() => {
+        const sections = ["home", "about", "services", "skills", "work", "experience", "contact"];
+        const handleScroll = () => {
+          const scrollPosition = window.scrollY + 200;
+          for (const section of sections) {
+            const el = document.getElementById(section);
+            if (el) {
+              const top = el.offsetTop;
+              const height = el.offsetHeight;
+              if (scrollPosition >= top && scrollPosition < top + height) {
+                setActiveSection(section);
+                break;
+              }
+            }
+          }
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+      }, []);
+
+      return (
+        <div className="relative min-h-screen">
+          <BackgroundGlow />
+          <Navbar activeSection={activeSection} />
+          
+          <main>
+            <Hero />
+            <About />
+            <Services />
+            <Skills />
+            <Works onSelectProject={(p) => setSelectedProject(p)} />
+            <ExperienceEducation />
+            <Contact />
+          </main>
+
+          <Footer />
+          <WhatsAppButton />
+          
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </div>
+      );
+    };
+
+    // Mount Application
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
